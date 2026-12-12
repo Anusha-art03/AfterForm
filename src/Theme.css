@@ -1,0 +1,446 @@
+
+/* =========================================
+   AFTERFORM — MIDNIGHT BOTANICAL THEME
+========================================= */
+
+:root {
+  --ivory: #E9E4D6;
+  --teal: #101D1B;
+  --patina: #829477;
+  --copper: #C17B55;
+  --muted: #A7AA99;
+  --line: rgba(16, 29, 27, 0.2);
+}
+
+/* GLOBAL */
+
+body,
+#root {
+  background: #E9E4D6;
+  color: #101D1B;
+}
+
+/* NAVBAR */
+
+.afterform-home .navbar {
+  background: #E9E4D6;
+  color: #101D1B;
+  border-color: rgba(16, 29, 27, 0.2);
+}
+
+.afterform-home .navbar .wordmark {
+  color: #101D1B;
+}
+
+.afterform-home .navbar .nav-links a {
+  color: #101D1B;
+}
+
+.afterform-home .navbar .nav-links .nav-cta {
+  background: #101D1B;
+  color: #E9E4D6;
+}
+
+/* STORY HERO */
+
+.story-hero {
+  background: #101D1B !important;
+  color: #E9E4D6 !important;
+}
+
+.story-hero h1,
+.story-hero h1 em {
+  color: #E9E4D6;
+}
+
+.story-hero h1 em {
+  color: #C17B55;
+}
+
+.story-hero p,
+.story-hero .story-description {
+  color: #C0C8B9;
+}
+
+.story-hero .story-eyebrow,
+.story-hero .story-topline,
+.story-hero .story-bottom {
+  color: #A7AA99;
+}
+
+.story-hero .story-dot {
+  background: #C17B55;
+}
+
+.story-hero .story-cta {
+  background: #C17B55;
+  color: #101D1B;
+  border-color: #C17B55;
+}
+
+.story-hero .story-cta:hover {
+  background: #E9E4D6;
+  border-color: #E9E4D6;
+}
+
+/* STORY VISUAL */
+
+.story-hero .story-visual {
+  background: #263C35;
+  border-color: rgba(233, 228, 214, 0.15);
+}
+
+.story-hero .story-visual-label,
+.story-hero .story-visual-caption {
+  color: #E9E4D6;
+}
+
+.story-hero .story-orbit {
+  border-color: rgba(193, 123, 85, 0.35);
+}
+
+.story-hero .story-floating-note {
+  background: #E9E4D6;
+  color: #101D1B;
+}
+
+/* UPLOAD SECTION */
+
+.story-upload-section {
+  background: #E9E4D6 !important;
+  color: #101D1B !important;
+}
+
+.story-upload-section h2,
+.story-upload-section h3 {
+  color: #101D1B;
+}
+
+.story-upload-section h2 em,
+.story-upload-section h3 em {
+  color: #617A60;
+}
+
+.story-upload-section p {
+  color: #687265;
+}
+
+.story-section-label,
+.story-upload-index {
+  color: #A45E40;
+}
+
+.story-upload-workspace {
+  background: #F2EDDF;
+  border-color: rgba(16, 29, 27, 0.2);
+}
+
+.story-upload-topbar {
+  background: #263C35;
+  color: #E9E4D6;
+  border-color: #263C35;
+}
+
+.story-upload-steps {
+  color: #263C35;
+}
+
+.story-upload-steps span {
+  color: #C17B55;
+}
+
+.story-dropzone {
+  background: #E0E5D7;
+  border-color: #829477;
+  color: #101D1B;
+}
+
+.story-dropzone:hover {
+  background: #D4DDCB;
+  border-color: #C17B55;
+}
+
+.story-upload-icon {
+  color: #C17B55;
+}
+
+.story-analyse-button {
+  background: #101D1B;
+  color: #E9E4D6;
+  border-color: #101D1B;
+}
+
+.story-analyse-button:hover:not(:disabled) {
+  background: #C17B55;
+  border-color: #C17B55;
+  color: #101D1B;
+}
+
+.story-upload-footnote {
+  color: #777F72;
+}
+
+.story-preview-overlay {
+  background: linear-gradient(
+    transparent,
+    rgba(16, 29, 27, 0.85)
+  );
+  color: #E9E4D6;
+}
+
+/* OUR APPROACH */
+
+.process-section {
+  background: #263C35 !important;
+  color: #E9E4D6 !important;
+}
+
+.process-section h2,
+.process-section h3 {
+  color: #E9E4D6;
+}
+
+.process-section h2 em {
+  color: #C17B55;
+}
+
+.process-section p {
+  color: #B8C2B0;
+}
+
+.process-section .section-label {
+  color: #A7AA99;
+  border-color: rgba(233, 228, 214, 0.2);
+}
+
+.process-grid article {
+  border-color: rgba(233, 228, 214, 0.2);
+}
+
+.process-grid article > span {
+  color: #C17B55;
+}
+
+/* FOOTER */
+
+.afterform-home .footer {
+  background: #101D1B !important;
+  color: #E9E4D6 !important;
+}
+
+.footer .wordmark {
+  color: #E9E4D6;
+}
+
+.footer p,
+.footer-bottom {
+  color: #A7AA99;
+}
+
+.footer-bottom {
+  border-color: rgba(233, 228, 214, 0.2);
+}
+
+/* ANALYSIS / IDEAS / PROJECT PAGES */
+
+.analysis-result-page,
+.ideas-page,
+.project-page {
+  background: #E9E4D6 !important;
+  color: #101D1B !important;
+}
+
+.analysis-result-page h1,
+.analysis-result-page h2,
+.ideas-page h1,
+.ideas-page h2,
+.project-page h1,
+.project-page h2,
+.project-page h3 {
+  color: #101D1B;
+}
+
+.analysis-result-page h1 em,
+.ideas-page h1 em,
+.project-guide h2 em {
+  color: #617A60;
+}
+
+.ideas-navbar {
+  background: #E9E4D6;
+  border-color: rgba(16, 29, 27, 0.2);
+}
+
+.ideas-navbar .wordmark {
+  color: #101D1B;
+}
+
+.back-link {
+  background: transparent;
+  border-color: #829477;
+  color: #101D1B;
+}
+
+.back-link:hover {
+  background: #101D1B;
+  color: #E9E4D6;
+}
+
+.ideas-hero p,
+.analysis-result-hero p,
+.project-guide p {
+  color: #687265;
+}
+
+.idea-card {
+  background: #F2EDDF;
+  border-color: rgba(16, 29, 27, 0.2);
+  color: #101D1B;
+}
+
+.idea-card:hover {
+  border-color: #C17B55;
+}
+
+.idea-card h2 {
+  color: #101D1B;
+}
+
+.idea-card p {
+  color: #687265;
+}
+
+.idea-image {
+  background: #DCE2D4;
+}
+
+.idea-number {
+  background: #101D1B;
+  color: #E9E4D6;
+}
+
+.idea-arrow {
+  background: #C17B55;
+  color: #101D1B;
+}
+
+/* REPORT */
+
+.report-heading,
+.report-section,
+.project-guide .guide-section {
+  border-color: rgba(16, 29, 27, 0.2);
+}
+
+.report-classification,
+.report-application-grid article {
+  background: #F2EDDF;
+}
+
+.report-action {
+  background: #101D1B;
+  color: #E9E4D6;
+}
+
+.report-action h2 {
+  color: #E9E4D6;
+}
+
+.report-action h2 em {
+  color: #C17B55;
+}
+
+/* PROJECT PAGE */
+
+.project-hero {
+  background: #101D1B !important;
+  color: #E9E4D6;
+}
+
+.project-hero h1 {
+  color: #E9E4D6;
+}
+
+.project-hero p {
+  color: #B8C2B0;
+}
+
+.youtube-section {
+  background: #263C35;
+  color: #E9E4D6;
+}
+
+.youtube-button {
+  background: #C17B55;
+  color: #101D1B;
+}
+
+/* SHARED FOOTERS */
+
+.ideas-footer {
+  background: #101D1B;
+  color: #A7AA99;
+  border-color: rgba(233, 228, 214, 0.2);
+}
+
+.ideas-footer button {
+  color: #E9E4D6;
+}
+
+
+/* SECOND CHAPTER — TEXT COLORS */
+
+.story-upload-heading .story-section-label {
+  color: #C17B55;
+}
+
+.story-upload-heading h2 {
+  color: #101D1B;
+}
+
+.story-upload-heading h2 em {
+  color: #829477;
+}
+
+.story-upload-heading > p {
+  color: #687265;
+}
+
+/* WORKSPACE TOP BAR */
+
+.story-upload-topbar {
+  background: #263C35;
+  color: #E9E4D6;
+}
+
+.story-upload-topbar span {
+  color: #D4A17D;
+}
+
+/* LEFT CONTENT */
+
+.story-upload-info .story-upload-index {
+  color: #C17B55;
+}
+
+.story-upload-info h3 {
+  color: #101D1B;
+}
+
+.story-upload-info h3 em {
+  color: #829477;
+}
+
+.story-upload-info > p {
+  color: #687265;
+}
+
+/* THREE STEPS */
+
+.story-upload-steps div {
+  color: #263C35;
+}
+
+.story-upload-steps span {
+  color: #C17B55;
+}

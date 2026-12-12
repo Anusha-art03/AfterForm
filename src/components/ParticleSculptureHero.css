@@ -1,0 +1,499 @@
+
+:root {
+  --af-ivory: #E9E0D2;
+  --af-teal: #172B2B;
+  --af-patina: #38645D;
+  --af-copper: #B96F45;
+  --af-muted: #77776F;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.af-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 90px 7% 35px;
+  overflow: hidden;
+  background: var(--af-ivory);
+  color: var(--af-teal);
+  isolation: isolate;
+}
+
+.af-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: radial-gradient(#172B2B 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  z-index: -1;
+}
+
+/* =====================================
+   TOP CONTENT
+===================================== */
+
+.af-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+  margin-bottom: 55px;
+}
+
+.af-hero-heading {
+  max-width: 750px;
+}
+
+.af-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: var(--af-patina);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.af-kicker::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--af-copper);
+}
+
+.af-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(55px, 7.5vw, 112px);
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: -5px;
+}
+
+.af-title span {
+  color: var(--af-copper);
+  font-style: italic;
+}
+
+.af-hero-cta-block {
+  max-width: 290px;
+  padding-bottom: 5px;
+}
+
+.af-lead {
+  color: #626A62;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.af-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 16px 20px;
+  min-width: 220px;
+  border: 1px solid var(--af-teal);
+  border-radius: 2px;
+  background: var(--af-teal);
+  color: var(--af-ivory);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease,
+    transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.af-primary-btn:hover {
+  background: var(--af-copper);
+  border-color: var(--af-copper);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #172b2b20;
+}
+
+.af-primary-btn span {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.af-primary-btn:hover span {
+  transform: translateX(5px);
+}
+
+/* =====================================
+   MAIN PARTICLE STAGE
+===================================== */
+
+.af-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 245px;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.af-canvas-box {
+  position: relative;
+  min-height: 470px;
+  height: clamp(470px, 53vw, 650px);
+  overflow: hidden;
+  border: 1px solid #172b2b25;
+  background:
+    radial-gradient(ellipse at 50% 48%, #D4D2C0 0%, #E3DCCB 40%, #E9E0D2 78%);
+  isolation: isolate;
+}
+
+.af-canvas-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image:
+    linear-gradient(#38645D18 1px, transparent 1px),
+    linear-gradient(90deg, #38645D18 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+
+.af-canvas-box canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* =====================================
+   STAGE LIGHTING
+===================================== */
+
+.af-stage-glow {
+  position: absolute;
+  width: 55%;
+  height: 65%;
+  left: 22%;
+  top: 18%;
+  border-radius: 50%;
+  background: #B96F4520;
+  filter: blur(75px);
+  z-index: 0;
+  pointer-events: none;
+  animation: af-glow 7s ease-in-out infinite alternate;
+}
+
+@keyframes af-glow {
+  from {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* =====================================
+   ORBIT RINGS
+===================================== */
+
+.af-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid #38645D35;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.af-orbit-one {
+  width: 56%;
+  height: 48%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
+
+.af-orbit-two {
+  width: 72%;
+  height: 65%;
+  transform: translate(-50%, -50%) rotate(35deg);
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+/* =====================================
+   CANVAS LABELS
+===================================== */
+
+.af-canvas-tag,
+.af-canvas-hint,
+.af-canvas-index,
+.af-stage-coordinate {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.af-canvas-tag {
+  top: 25px;
+  left: 28px;
+  color: var(--af-patina);
+  font-weight: 700;
+}
+
+.af-canvas-hint {
+  bottom: 25px;
+  left: 28px;
+  color: #77776F;
+  letter-spacing: 1.5px;
+}
+
+.af-canvas-index {
+  top: 25px;
+  right: 28px;
+  color: var(--af-copper);
+}
+
+.af-stage-coordinate {
+  right: 28px;
+  bottom: 25px;
+  color: #77776F;
+  font-size: 8px;
+}
+
+/* =====================================
+   TOPOLOGY PANEL
+===================================== */
+
+.af-topology-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 27px 22px;
+  border: 1px solid #172b2b25;
+  background: #E1D9C9;
+}
+
+.af-panel-heading {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--af-teal);
+}
+
+.af-panel-caption {
+  margin: 0 0 35px;
+  color: var(--af-muted);
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   MATERIAL BUTTONS
+===================================== */
+
+.af-topology-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.af-topology-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 15px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #626A62;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.af-topology-btn:hover {
+  border-color: #38645D40;
+  background: #E9E0D2;
+  color: var(--af-teal);
+  transform: translateX(4px);
+}
+
+.af-topology-btn.active {
+  border-color: #38645D55;
+  background: var(--af-ivory);
+  color: var(--af-teal);
+}
+
+.af-code {
+  color: var(--af-copper);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.af-topology-btn span:last-child {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.af-active-indicator {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--af-copper);
+  box-shadow: 0 0 10px #B96F4580;
+}
+
+.af-panel-footer {
+  margin-top: auto;
+  padding-top: 35px;
+  color: var(--af-muted);
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   BOTTOM STRIP
+===================================== */
+
+.af-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 22px;
+  color: var(--af-muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+  .af-hero {
+    padding: 75px 5% 30px;
+  }
+
+  .af-hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .af-hero-cta-block {
+    max-width: 450px;
+  }
+
+  .af-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .af-canvas-box {
+    height: 520px;
+  }
+
+  .af-topology-panel {
+    padding: 22px;
+  }
+
+  .af-topology-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .af-panel-footer {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .af-hero {
+    padding: 65px 5% 25px;
+  }
+
+  .af-title {
+    font-size: clamp(48px, 14vw, 72px);
+    letter-spacing: -3px;
+  }
+
+  .af-canvas-box {
+    min-height: 360px;
+    height: 390px;
+  }
+
+  .af-topology-list {
+    grid-template-columns: 1fr;
+  }
+
+  .af-hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .af-canvas-tag,
+  .af-canvas-index {
+    top: 17px;
+  }
+
+  .af-canvas-tag {
+    left: 17px;
+  }
+
+  .af-canvas-index {
+    right: 17px;
+  }
+
+  .af-canvas-hint {
+    bottom: 17px;
+    left: 17px;
+  }
+
+  .af-stage-coordinate {
+    right: 17px;
+    bottom: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-stage-glow {
+    animation: none;
+  }
+
+  .af-primary-btn,
+  .af-topology-btn {
+    transition: none;
+  }
+}
