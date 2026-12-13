@@ -9,7 +9,9 @@ import Auth from "./Auth";
 import { supabase } from "./supabaseClient";
 
 
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : "";
 
 /* =====================================
    SCROLL FUNCTIONS
