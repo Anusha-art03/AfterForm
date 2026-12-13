@@ -4,6 +4,11 @@ import "./App.css";
 import "./StoryHero.css";
 import StoryIntro from "./components/StoryIntro";
 import "./Theme.css";
+
+import Auth from "./Auth";
+import { supabase } from "./supabaseClient";
+
+
 const API_URL = "http://localhost:5000";
 
 /* =====================================
@@ -664,6 +669,48 @@ function App() {
   const [currentPage, setCurrentPage] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // AUTHENTICATION STATES
+  const [showAuth, setShowAuth] = useState(false);
+  const [user, setUser] = useState(null);
+
+  // Restore the existing Supabase session and listen for auth changes.
+  useEffect(() => {
+    let isMounted = true;
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        console.error("Supabase session error:", error.message);
+        return;
+      }
+
+      if (isMounted) {
+        setUser(data.session?.user ?? null);
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error("Logout error:", error.message);
+      return;
+    }
+
+    setUser(null);
+  };
+
   useEffect(() => {
     return () => {
       if (previewUrlRef.current) {
@@ -671,6 +718,21 @@ function App() {
       }
     };
   }, []);
+
+  useEffect(() => {
+  if (!showStoryIntro || currentPage !== "home") return;
+
+  const previousBodyOverflow = document.body.style.overflow;
+  const previousHtmlOverflow = document.documentElement.style.overflow;
+
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+
+  return () => {
+    document.body.style.overflow = previousBodyOverflow;
+    document.documentElement.style.overflow = previousHtmlOverflow;
+  };
+}, [showStoryIntro, currentPage]);
 
   /* =====================================
      FILE UPLOAD
@@ -923,6 +985,13 @@ const finishStory = () => {
 
   return (
     <>
+      {showAuth && (
+        <Auth
+          onClose={() => setShowAuth(false)}
+          onSuccess={(loggedInUser) => setUser(loggedInUser)}
+        />
+      )}
+
   {showStoryIntro && currentPage === "home" && (
     <StoryIntro onComplete={finishStory} />
   )}
@@ -962,6 +1031,30 @@ const finishStory = () => {
             >
               Our approach
             </a>
+
+            {user ? (
+              <button
+                type="button"
+                className="nav-auth"
+                onClick={() => {
+                  setMenuOpen(false);
+                  handleLogout();
+                }}
+              >
+                LOG OUT
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="nav-auth"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setShowAuth(true);
+                }}
+              >
+                LOGIN / SIGN UP
+              </button>
+            )}
 
             <a
               className="nav-cta"

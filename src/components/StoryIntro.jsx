@@ -201,44 +201,85 @@ export default function StoryIntro({ onComplete }) {
           </div>
         </section>
 
-        {/* SCENE TWO */}
-        <section className="story-scene scene-two">
-          <div className="material-landscape">
-            <div
-              className="material-piece material-cardboard clickable-object"
-              onClick={() => goToScene(2)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") goToScene(2);
-              }}
-            >
-              <span>CARDBOARD</span>
-            </div>
-            <div className="material-piece material-paper">
-              <span>PAPER</span>
-            </div>
-            <div className="material-piece material-fabric">
-              <span>TEXTILE</span>
-            </div>
-            <div className="material-piece material-wood">
-              <span>WOOD</span>
-            </div>
-            <span className="click-hint">SELECT A MATERIAL ↗</span>
-          </div>
+       {/* SCENE TWO */}
+<section className="story-scene scene-two">
+  <div className="material-landscape">
 
-          <div className="scene-copy scene-copy-left">
-            <p className="story-eyebrow">WHAT REMAINS</p>
-            <h1 className="story-heading">
-              Left
-              <br />
-              <em>behind.</em>
-            </h1>
-            <p className="story-caption">
-              Different textures. Different stories. All overlooked.
-            </p>
-          </div>
-        </section>
+    <div
+      className="material-piece material-cardboard clickable-object"
+      onClick={() => goToScene(2)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goToScene(2);
+        }
+      }}
+    >
+      <span>CARDBOARD</span>
+    </div>
+
+    <div
+      className="material-piece material-paper clickable-object"
+      onClick={() => goToScene(2)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goToScene(2);
+        }
+      }}
+    >
+      <span>PAPER</span>
+    </div>
+
+    <div
+      className="material-piece material-fabric clickable-object"
+      onClick={() => goToScene(2)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goToScene(2);
+        }
+      }}
+    >
+      <span>TEXTILE</span>
+    </div>
+
+    <div
+      className="material-piece material-wood clickable-object"
+      onClick={() => goToScene(2)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goToScene(2);
+        }
+      }}
+    >
+      <span>WOOD</span>
+    </div>
+
+    <span className="click-hint">SELECT A MATERIAL ↗</span>
+  </div>
+
+  <div className="scene-copy scene-copy-left">
+    <p className="story-eyebrow">WHAT REMAINS</p>
+    <h1 className="story-heading">
+      Left
+      <br />
+      <em>behind.</em>
+    </h1>
+    <p className="story-caption">
+      Different textures. Different stories. All overlooked.
+    </p>
+  </div>
+</section>
 
         {/* SCENE THREE */}
         <section className="story-scene scene-three">
