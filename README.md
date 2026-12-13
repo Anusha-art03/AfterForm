@@ -23,7 +23,7 @@ AFTERFORM bridges this gap through AI-powered material analysis and creative reu
 
 Users can upload an image of a discarded material, receive an AI-generated analysis, and explore practical ideas for transforming it into something useful.
 
-## 🚀 Key Features
+##  Key Features
 
 - **AI Material Identification:** Upload an image and let AI analyse the material.
 - **Creative Reuse Ideas:** Discover alternative ways to reuse discarded materials.
